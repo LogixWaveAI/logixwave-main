@@ -84,6 +84,11 @@ const Footer = () => {
               <FooterLink text="Our Projects" path="/projects" />
               <FooterLink text="Meet the Team" path="/team" />
               <FooterLink text="Contact Us" path="/contact" />
+              <FooterLink
+                text="ScanForgeAI"
+                href="https://scanforge.logixwaveai.com"
+                title="ScanForgeAI — Automated Web Security Audits by LogixWaveAI"
+              />
             </ul>
           </motion.div>
 
@@ -134,18 +139,37 @@ const SocialIcon = ({ icon, link }) => (
   </motion.a>
 );
 
-const FooterLink = ({ text, path }) => (
-  <li>
-    <Link
-      to={path}
-      className="inline-flex items-center group/link transition-colors duration-300 hover:text-sky-400"
-    >
+const FooterLink = ({ text, path, href, title }) => {
+  const linkClasses =
+    "inline-flex items-center group/link transition-colors duration-300 hover:text-sky-400";
+  const content = (
+    <>
       <span className="w-1.5 h-1.5 rounded-full bg-sky-500/50 mr-2 opacity-0 group-hover/link:opacity-100 transition-all duration-300 transform scale-50 group-hover/link:scale-100"></span>
       <span className="transform translate-x-0 group-hover/link:translate-x-1 transition-transform duration-300">
         {text}
       </span>
-    </Link>
-  </li>
-);
+    </>
+  );
+
+  return (
+    <li>
+      {href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={title}
+          className={linkClasses}
+        >
+          {content}
+        </a>
+      ) : (
+        <Link to={path} className={linkClasses}>
+          {content}
+        </Link>
+      )}
+    </li>
+  );
+};
 
 export default Footer;
